@@ -103,7 +103,7 @@ The AI assistant is built using LangChain, LangGraph, OpenAI and Retrieval-Augme
 
 The ReconDesk AI Assistant provides a conversational interface for application knowledge, transaction queries, and reconciliation analysis.
 
-![ReconDesk AI Chat Assistant](docs/screenshots/frontend/12- ai-chat.png)
+![ReconDesk AI Chat Assistant](docs/screenshots/frontend/ai-chat.png)
 
 ### Model Context Protocol (MCP) – Planned Enhancement
 
