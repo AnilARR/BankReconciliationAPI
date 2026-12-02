@@ -9,3 +9,9 @@ pandas==3.0.5
 openpyxl==3.1.5
 PyJWT==2.15.0
 python-multipart==0.0.32
+openai==3.55.0
+psycopg[binary]==3.3.9
+pgvector==0.5.1
+langchain==1.5.2
+langchain-openai==1.8.5
+langgraph==1.2.24

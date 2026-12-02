@@ -19,6 +19,9 @@ const ReconciliationDetailPage = lazy(() =>
 );
 const UsersPage = lazy(() => import("./pages/UsersPage").then((m) => ({ default: m.UsersPage })));
 
+const AIAssistantPage = lazy(() =>
+  import("./pages/AIAssistantPage").then((m) => ({ default: m.AIAssistantPage }))
+);
 function RequireAuth({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
   const location = useLocation();
@@ -45,6 +48,7 @@ export function AppRoutes() {
         <Route path="reconciliations" element={<ReconciliationsPage />} />
         <Route path="reconciliations/:runId" element={<ReconciliationDetailPage />} />
         <Route path="users" element={<AdminOnly><UsersPage /></AdminOnly>} />
+        <Route path="ai-assistant" element={<AIAssistantPage />} />
         <Route path="*" element={<EmptyState title="Page not found"><Link to="/">Back to dashboard</Link></EmptyState>} />
       </Route>
     </Routes>

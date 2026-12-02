@@ -3,3 +3,8 @@ pytest==9.1.1
 pytest-cov==7.1.0
 httpx==0.28.1
 ruff==0.17.1
+psycopg[binary]==3.3.9
+pgvector==0.5.1
+langchain==1.5.2
+langchain-openai==1.8.5
+langgraph==1.2.24

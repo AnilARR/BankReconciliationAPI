@@ -31,6 +31,33 @@ _settings = get_settings()
 engine = build_engine(_settings.database_url, echo=_settings.sql_echo)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
 
+# Dedicated database connection for AI read-only operations.
+# Falls back to the local application database during development.
+ai_readonly_engine = (
+    build_engine(_settings.ai_readonly_database_url)
+    if _settings.ai_readonly_database_url
+    else None
+)
+
+AIReadOnlySessionLocal = (
+    sessionmaker(
+        bind=ai_readonly_engine,
+        autoflush=False,
+        expire_on_commit=False,
+    )
+    if ai_readonly_engine
+    else SessionLocal
+)
+
+
+def get_ai_readonly_db() -> Iterator[Session]:
+    """Provide a dedicated database session for AI operations."""
+
+    db = AIReadOnlySessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
 
 def get_db() -> Iterator[Session]:
     db = SessionLocal()
