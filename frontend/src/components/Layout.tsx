@@ -9,6 +9,7 @@ const NAV = [
   { to: "/transactions", label: "Transactions", icon: "⇄" },
   { to: "/imports", label: "Daily imports", icon: "⇪" },
   { to: "/reconciliations", label: "Reconciliations", icon: "✓" },
+  { to: "/ai-assistant", label: "AI Assistant", icon: "✧" },
 ];
 
 export function Layout() {

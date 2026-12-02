@@ -28,6 +28,112 @@ dashboard** (`frontend/`) puts the whole workflow in the browser.
 | 7 | Logging, tests, authentication, API docs | Request-ID logging (text/JSON), 54 pytest + 16 Vitest tests, JWT + roles, Swagger/ReDoc |
 | + | Web dashboard | `frontend/` — React app for uploads, reconciliation review, search and reports ([details](frontend/README.md)) |
 
+
+## AI-Powered Banking Assistant
+
+ReconDesk includes an AI-powered banking assistant that enables users to interact with application documentation, banking transactions, and reconciliation results using natural language.
+
+The AI assistant is built using LangChain, LangGraph, OpenAI and Retrieval-Augmented Generation (RAG).
+
+### AI Technologies
+
+| Component | Technology |
+|---|---|
+| LLM | OpenAI GPT-4.1-mini |
+| LLM Integration | LangChain |
+| AI Agent Orchestration | LangGraph |
+| Embedding Model | OpenAI text-embedding-3-small |
+| AI Architecture | Retrieval-Augmented Generation (RAG) |
+| Vector Database | PostgreSQL + pgvector |
+| Banking Database | Microsoft SQL Server |
+| AI Data Storage | PostgreSQL |
+| Backend API | FastAPI |
+
+### AI Assistant Features
+
+**1. Knowledge Assistant (RAG)**
+- Answers application-related questions using internal knowledge documents.
+- Semantic document retrieval using OpenAI embeddings.
+- PostgreSQL pgvector-based similarity search.
+- Indexes 12 Markdown knowledge documents containing 122 chunks.
+- Provides source document references with generated answers.
+- Supports application features, architecture, user guides and troubleshooting questions.
+
+**2. Transaction Assistant**
+- Answers banking transaction-related questions.
+- Uses controlled transaction lookup tools.
+- Retrieves approved transaction information.
+- Returns safe transaction fields.
+
+**3. Reconciliation Assistant**
+- Retrieves reconciliation run information.
+- Explains matched and mismatched transactions.
+- Identifies missing transactions and duplicate records.
+- Provides reconciliation summaries and exception analysis.
+
+### AI Architecture and Workflow
+
+- LangGraph manages intelligent routing between knowledge, transaction and reconciliation workflows.
+- LangChain provides LLM integration, embedding and tool capabilities.
+- OpenAI GPT-4.1-mini generates conversational responses.
+- OpenAI text-embedding-3-small generates document and query embeddings.
+- PostgreSQL with pgvector stores and retrieves knowledge embeddings.
+- SQL Server stores banking transactions and reconciliation records.
+- AI conversation history and knowledge-answer caching are maintained in PostgreSQL.
+
+### Additional AI Capabilities
+
+- Conversational question answering.
+- Conversation history and contextual follow-up questions.
+- Knowledge-answer caching.
+- Source document references.
+- JWT-protected AI chat endpoint.
+- Controlled access to banking data through application services.
+- Separate storage for banking data and AI knowledge data.
+
+### AI API
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/v1/ai/chat` | Send questions to the AI assistant and receive intelligent responses |
+
+> Note: MCP (Model Context Protocol) integration with external AI clients is planned as a future enhancement and is not yet implemented.
+
+### AI Chat Assistant – Screenshot
+
+The ReconDesk AI Assistant provides a conversational interface for application knowledge, transaction queries, and reconciliation analysis.
+
+![ReconDesk AI Chat Assistant](docs/screenshots/frontend/12- ai-chat.png)
+
+### Model Context Protocol (MCP) – Planned Enhancement
+
+MCP integration is planned as a future enhancement to make ReconDesk accessible to external AI applications and MCP-compatible clients such as Claude, ChatGPT, and AI-enabled development tools.
+
+The planned MCP integration will provide a standardized and secure way for external AI clients to interact with approved ReconDesk capabilities.
+
+#### Planned MCP Capabilities
+
+- Expose reconciliation summaries and latest reconciliation run details as MCP tools.
+- Allow external AI clients to retrieve reconciliation exceptions.
+- Enable controlled transaction searches.
+- Provide access to application knowledge and documentation through MCP tools.
+- Reuse existing application services and business logic.
+- Implement secure authentication and authorization.
+- Enforce read-only access initially, with no unrestricted database access.
+
+#### Planned Architecture
+
+- Develop a separate MCP server or adapter for ReconDesk.
+- Integrate MCP tools with existing FastAPI application services.
+- Reuse existing transaction, reconciliation, and knowledge retrieval functionality.
+- Support connections from compatible external AI clients.
+- Apply access controls and validation to every exposed tool.
+
+#### Implementation Status
+
+**Status: Planned – Not Yet Implemented**
+
+MCP integration is part of the future technical roadmap. The current AI assistant works through the existing FastAPI chat endpoint and LangGraph workflows. MCP server development and external AI client connectivity have not yet been implemented.
 ### Reconciliation rules
 
 Records are matched on **normalised reference** (trimmed, upper-cased). Each file record ends up in one category:

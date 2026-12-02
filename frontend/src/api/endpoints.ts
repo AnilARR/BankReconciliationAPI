@@ -16,6 +16,8 @@ import type {
   TransactionInput,
   TransactionStatus,
   User,
+  AIChatRequest,
+  AIChatResponse  
 } from "./types";
 
 const V1 = "/api/v1";
@@ -86,4 +88,6 @@ export const api = {
       { format, include_matched: includeMatched },
       `unmatched_report_run_${id}.${format}`,
     ),
+  aiChat: (body: AIChatRequest) =>
+  request<AIChatResponse>(`${V1}/ai/chat`, { json: body }),
 };

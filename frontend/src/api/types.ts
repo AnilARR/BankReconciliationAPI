@@ -171,3 +171,16 @@ export interface DashboardSummary {
   recent_runs: ReconciliationRun[];
   recent_imports: ImportBatch[];
 }
+
+export interface AIChatRequest {
+  question: string;
+  conversation_id?: string;
+}
+
+export interface AIChatResponse {
+  conversation_id: string;
+  answer: string;
+  sources: string[];
+  route: "knowledge" | "transaction" | "reconciliation";
+  cached: boolean;
+}

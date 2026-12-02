@@ -17,6 +17,9 @@ class Settings(BaseSettings):
     # SQL Server example:
     # mssql+pyodbc://user:password@host:1433/BankRecon?driver=ODBC+Driver+18+for+SQL+Server&TrustServerCertificate=yes
     database_url: str = "sqlite:///./reconciliation.db"
+    # Optional dedicated read-only connection for AI banking tools.
+    # Configure this in production using a SQL Server read-only login.
+    ai_readonly_database_url: str | None = None
     sql_echo: bool = False
 
     jwt_secret_key: str = DEFAULT_JWT_SECRET
@@ -36,6 +39,14 @@ class Settings(BaseSettings):
 
     log_level: str = "INFO"
     log_json: bool = False
+    # AI assistant configuration.
+    openai_api_key: str | None = None
+    openai_model: str = "gpt-4.1-mini"
+    openai_embedding_model: str = "text-embedding-3-small"
+    openai_enabled: bool = False
+
+    # Separate PostgreSQL database for AI knowledge and embeddings.
+    ai_database_url: str = "postgresql+psycopg://anilrathod@localhost:5432/recondesk_ai"
 
     # Browser origins allowed to call the API directly, e.g. ["http://localhost:5173"].
     # Not needed when the frontend is served behind the same origin (nginx / Vite proxy).

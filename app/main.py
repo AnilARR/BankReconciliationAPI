@@ -15,7 +15,7 @@ from app.config import DEFAULT_JWT_SECRET, get_settings
 from app.database import SessionLocal, engine
 from app.logging_config import configure_logging, request_id_var
 from app.models import User, UserRole
-from app.routers import auth, dashboard, imports, reconciliation, transactions
+from app.routers import ai, auth, dashboard, imports, reconciliation, transactions
 from app.security import hash_password
 
 logger = logging.getLogger("app")
@@ -124,7 +124,15 @@ def create_app() -> FastAPI:
             expose_headers=["Content-Disposition", "X-Request-ID"],
         )
 
-    for router in (auth.router, transactions.router, imports.router, reconciliation.router, dashboard.router):
+
+    for router in (
+        auth.router,
+        transactions.router,
+        imports.router,
+        reconciliation.router,
+        dashboard.router,
+        ai.router,
+    ):
         app.include_router(router, prefix=API_PREFIX)
 
     @app.get("/health", tags=["Health"], summary="Liveness and database connectivity")

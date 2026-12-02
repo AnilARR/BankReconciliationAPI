@@ -29,6 +29,7 @@ CMD ["pytest", "-q"]
 
 FROM base AS runtime
 COPY app ./app
+COPY knowledge ./knowledge
 COPY alembic ./alembic
 COPY alembic.ini .
 COPY scripts ./scripts
